@@ -2,18 +2,9 @@ const express = require('express');
 const app = express(); 
 const crypto = require('crypto');
 const links = [
-    {
-        code: "abc123",
-        url: "https://example.com" 
-    }
 ]; 
 
-
-const url = "https://example2.com"; 
-makeCode(url)
-console.log(links)
-
-
+app.use(express.json()); 
 
 function makeCode(url){
     while(true){
@@ -21,11 +12,19 @@ function makeCode(url){
     console.log(code)
     const checkDuplicate = links.find((duplicate) => duplicate.code == code); 
     if(checkDuplicate === undefined){
-        links.push({code: code, url: url})
+        links.push({code: code, url: url.url})
         return code; 
     }
     }
 }   
+
+
+app.post("/shorten", (req, res) => {
+    const url = req.body
+    const result = makeCode(url)
+    console.log(links)
+    res.json({"message": `Your code is ${result}`})
+}); 
 
 app.get("/", (req, res) => {
     res.json("Server listening on port 3000")
@@ -34,4 +33,5 @@ app.get("/", (req, res) => {
 app.listen(3000, () => {
     console.log("Server is listening")
 })
+
 
