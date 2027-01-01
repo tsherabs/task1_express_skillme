@@ -18,12 +18,24 @@ function makeCode(url){
     }
 }   
 
+app.get("/:code", (req, res) => {
+   const result = links.find(url => url.code == req.params.code)
+   if(result === undefined){
+    res.status(404)
+   }else{
+        res.redirect(302, result.url)    
+    }
+}); 
 
-app.post("/shorten", (req, res) => {
+app.get("/api/links", (req, res) => {
+    res.json(links)
+})
+
+app.post("/api/links", (req, res) => {
     const url = req.body
     const result = makeCode(url)
     console.log(links)
-    res.json({"message": `Your code is ${result}`})
+    res.status(201).json({"message": `Your code is ${result}`})
 }); 
 
 app.get("/", (req, res) => {
