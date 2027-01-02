@@ -25,3 +25,11 @@ npm install
 ```bash
 node server.js
 ```
+
+# Internship
+
+This project was built during the remote Node.js internship at SkillMe. Each weekly milestone was reviewed and approved by the SkillMe team.
+
+SkillMeNode.js internship
+
+Verified Proof of Work: www.skill-me-intern.in/portfolio.html?student_id=5006
